@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Services | Glencoco</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <!-- Header with Logo -->
+    <header class="header">
+      <div class="header-content">
+        <img src="https://www.glencoco.io/glencoco-white.svg" alt="Glencoco" class="logo">
+      </div>
+    </header>
+
+    <main>
+      <div id="container">
+
+        <!-- Landing Page -->
+        <div id="landingSection">
+          <h1>Lead Services</h1>
+          <p>Select what you want to do.</p>
+
+          <div class="fork-buttons">
+            <button onclick="chooseMode('new')">
+              Request net new leads
+              <span>We source a fresh lead list for your campaign.</span>
+            </button>
+
+            <button onclick="chooseMode('nurture')">
+              Nurture an existing list
+              <span>You got the list, we get the number and email.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- New Leads Form -->
+        <div id="newLeadsSection" style="display:none;">
+          <h1>Lead Pull Request</h1>
+
+          <label>Campaign</label>
+          <select id="campaignSelectNew">
+            <option value="">Select a campaign</option>
+          </select>
+
+          <div class="row" style="margin-top:20px;">
+            <div class="col">
+              <label>Client ID</label>
+              <input type="text" id="clientIdNew" class="readonly" readonly>
+            </div>
+            <div class="col">
+              <label>Price per lead</label>
+              <input type="text" id="pricePerLeadNew" class="readonly" value="0.50" readonly>
+            </div>
+          </div>
+
+          <!-- Last Verticals Used (readonly) -->
+          <div class="section-label">Last Verticals Used</div>
+          <div class="icp-box readonly-box">
+            <div class="icp-row">
+              <div class="icp-field">
+                <label>Job Titles</label>
+                <textarea id="lastVertJobTitles" class="readonly" readonly></textarea>
+              </div>
+              <div class="icp-field">
+                <label>Industry</label>
+                <textarea id="lastVertIndustry" class="readonly" readonly></textarea>
+              </div>
+            </div>
+            <div class="icp-row">
+              <div class="icp-field">
+                <label>Revenue</label>
+                <input type="text" id="lastVertRevenue" class="readonly" readonly>
+              </div>
+              <div class="icp-field">
+                <label>Company Size</label>
+                <input type="text" id="lastVertCompanySize" class="readonly" readonly>
+              </div>
+            </div>
+            <div class="icp-row">
+              <div class="icp-field">
+                <label>Exclusions</label>
+                <textarea id="lastVertExclusions" class="readonly" readonly></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkbox to use same vertical -->
+          <label class="checkbox-row" onclick="toggleUseSameVertical()">
+            <input type="checkbox" id="useSameVerticalCheckbox">
+            <span>Use same vertical as last request</span>
+          </label>
+
+          <!-- ICP for this request (editable) -->
+          <div class="section-label">ICP for this request</div>
+          <div id="icpForRequestBox" class="icp-box">
+            <div class="icp-row">
+              <div class="icp-field">
+                <label>Job Titles</label>
+                <textarea id="icpJobTitles"></textarea>
+              </div>
+              <div class="icp-field">
+                <label>Industry</label>
+                <textarea id="icpIndustry"></textarea>
+              </div>
+            </div>
+            <div class="icp-row">
+              <div class="icp-field">
+                <label>Revenue</label>
+                <input type="text" id="icpRevenue">
+              </div>
+              <div class="icp-field">
+                <label>Company Size</label>
+                <input type="text" id="icpCompanySize">
+              </div>
+            </div>
+            <div class="icp-row">
+              <div class="icp-field">
+                <label>Exclusions</label>
+                <textarea id="icpExclusions"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable fields -->
+          <label style="margin-top:20px;">Requested number of leads</label>
+          <input id="requestedLeadsNew" type="number">
+
+          <label>Estimated cost</label>
+          <input type="text" id="estimatedCostNew" class="readonly" readonly>
+
+          <label>Approving person email</label>
+          <input id="approverEmailNew" type="email">
+
+          <label>Submitted by</label>
+          <input id="submittedByNew" type="email">
+
+          <div style="margin-top:24px;">
+            <button onclick="openSummaryPopup()">Confirm Lead Pull Request</button>
+            <button class="btn-secondary" onclick="backToLanding()">Back</button>
+          </div>
+        </div>
+
+        <!-- Nurture Form -->
+        <div id="nurtureSection" style="display:none;">
+          <h1>Lead Nurture Request</h1>
+
+          <label>Campaign</label>
+          <select id="campaignSelectNurture">
+            <option value="">Select a campaign</option>
+          </select>
+
+          <div class="row" style="margin-top:20px;">
+            <div class="col">
+              <label>Client ID</label>
+              <input type="text" id="clientIdNurture" class="readonly" readonly>
+            </div>
+            <div class="col">
+              <label>Price per lead</label>
+              <input type="text" id="pricePerLeadNurture" class="readonly" value="0.30" readonly>
+            </div>
+          </div>
+
+          <label style="margin-top:20px;">Number of leads to nurture</label>
+          <input id="requestedLeadsNurture" type="number">
+
+          <label>Estimated cost</label>
+          <input type="text" id="estimatedCostNurture" class="readonly" readonly>
+
+          <label>CSV Upload</label>
+          <input id="csvFile" type="file" accept=".csv">
+
+          <label>Approving person email</label>
+          <input id="approverEmailNurture" type="email">
+
+          <label>Submitted by</label>
+          <input id="submittedByNurture" type="email">
+
+          <div style="margin-top:24px;">
+            <button onclick="openSummaryPopup()">Confirm Nurture Request</button>
+            <button class="btn-secondary" onclick="backToLanding()">Back</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2024 Glencoco. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Summary Popup -->
+    <div id="summaryPopup" class="popup-overlay">
+      <div class="popup-box">
+        <h2 id="summaryTitle"></h2>
+        <p><strong>Campaign:</strong> <span id="summaryCampaign"></span></p>
+        <p><strong>Leads:</strong> <span id="summaryLeads"></span></p>
+        <p><strong>Estimated Charge:</strong> <span id="summaryCost"></span></p>
+
+        <p style="color:#b10000; font-weight:600; margin-top:18px;">
+          An invoice will be issued via Stripe. Final charges depend on total leads delivered.
+        </p>
+
+        <button onclick="submitRequest()">Submit</button>
+        <button class="btn-secondary" onclick="closeSummaryPopup()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingOverlay">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Completion Screen -->
+    <div id="completedScreen" class="popup-overlay">
+      <div class="popup-box">
+        <h2>Request Submitted</h2>
+        <p>Your request has been assigned to <b>orville@glencoco.io</b>.</p>
+        <button onclick="resetToStart()">Submit another request</button>
+      </div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="errorScreen" class="popup-overlay">
+      <div class="popup-box">
+        <h2>Error</h2>
+        <p id="errorMessage">Something went wrong. Please try again.</p>
+        <button onclick="closeErrorScreen()">Close</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
