@@ -23,27 +23,41 @@ let campaignsList = [];
 
 async function apiCall(action, params = {}) {
   try {
-    const url = `${GAS_API_URL}?action=${action}`;
+    // Build URL with action parameter
+    let url = `${GAS_API_URL}?action=${action}`;
 
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(params),
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+    // For simple GET-like operations, add params to URL
+    if (action === 'getClientList') {
+      const response = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+      });
+      return await response.json();
     }
 
-    const data = await response.json();
-
-    if (data.error) {
-      throw new Error(data.error);
+    if (action === 'getClientData') {
+      url += `&clientId=${encodeURIComponent(params.clientId)}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+      });
+      return await response.json();
     }
 
-    return data;
+    // For saveRequest, use POST with form data to avoid CORS preflight
+    if (action === 'saveRequest') {
+      const formData = new URLSearchParams();
+      formData.append('payload', JSON.stringify(params));
+
+      const response = await fetch(url, {
+        method: 'POST',
+        redirect: 'follow',
+        body: formData,
+      });
+      return await response.json();
+    }
+
+    throw new Error('Unknown action: ' + action);
   } catch (error) {
     console.error('API call failed:', error);
     throw error;
