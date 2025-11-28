@@ -289,6 +289,8 @@ function openSummaryPopup() {
 
   const campaignSelect = document.getElementById(mode === 'new' ? 'campaignSelectNew' : 'campaignSelectNurture');
   const leadsInput = document.getElementById(mode === 'new' ? 'requestedLeadsNew' : 'requestedLeadsNurture');
+  const approverEmail = document.getElementById(mode === 'new' ? 'approverEmailNew' : 'approverEmailNurture').value.trim();
+  const submittedBy = document.getElementById(mode === 'new' ? 'submittedByNew' : 'submittedByNurture').value.trim();
 
   const campaignName = campaignSelect.selectedOptions[0]?.textContent;
   const leads = Number(leadsInput.value);
@@ -300,6 +302,26 @@ function openSummaryPopup() {
 
   if (leads <= 0) {
     alert('Please enter the number of leads.');
+    return;
+  }
+
+  if (!submittedBy) {
+    alert('Please enter your email address in "Submitted by" field.');
+    return;
+  }
+
+  if (!isValidEmail(submittedBy)) {
+    alert('Please enter a valid email address in "Submitted by" field.');
+    return;
+  }
+
+  if (!approverEmail) {
+    alert('Please enter the approving person\'s email address.');
+    return;
+  }
+
+  if (!isValidEmail(approverEmail)) {
+    alert('Please enter a valid email address for the approving person.');
     return;
   }
 
@@ -408,4 +430,13 @@ function showError(message) {
 
 function closeErrorScreen() {
   document.getElementById('errorScreen').style.display = 'none';
+}
+
+// ============================================
+// VALIDATION HELPERS
+// ============================================
+
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
 }
